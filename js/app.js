@@ -1,7 +1,8 @@
 /**
  * app.js
  * Renders the gym routine site dynamically from window.ROUTINES (data.js).
- * Handles home view, detail view navigation, and keyboard accessibility.
+ * Features: completion checkboxes (localStorage), exercise descriptions,
+ * target muscle tags, browser back-button support, URL hash deep-linking.
  */
 
 (function () {
@@ -9,15 +10,36 @@
 
   const app = document.getElementById('app');
 
-  // ─── Helpers ──────────────────────────────────────────────────
+  // ─── localStorage Helpers ──────────────────────────────────────
+
+  const STORAGE_KEY = 'gymroutine_completed';
+
+  function loadCompletions() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+    catch { return {}; }
+  }
+
+  function saveCompletion(routineId, dayIndex, done) {
+    const data = loadCompletions();
+    const key  = `${routineId}__${dayIndex}`;
+    if (done) data[key] = true;
+    else       delete data[key];
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  }
+
+  function isDayDone(routineId, dayIndex) {
+    return !!loadCompletions()[`${routineId}__${dayIndex}`];
+  }
+
+  // ─── DOM Helper ────────────────────────────────────────────────
 
   function el(tag, attrs = {}, ...children) {
     const node = document.createElement(tag);
     for (const [key, val] of Object.entries(attrs)) {
-      if (key === 'class')         node.className = val;
-      else if (key === 'html')     node.innerHTML = val;
-      else if (key.startsWith('on')) node.addEventListener(key.slice(2), val);
-      else                         node.setAttribute(key, val);
+      if      (key === 'class')           node.className = val;
+      else if (key === 'html')            node.innerHTML = val;
+      else if (key.startsWith('on'))      node.addEventListener(key.slice(2), val);
+      else                                node.setAttribute(key, val);
     }
     for (const child of children.flat()) {
       if (child == null) continue;
@@ -29,16 +51,15 @@
   // ─── Build Home View ──────────────────────────────────────────
 
   function buildHomeView() {
-    const totalDays      = window.ROUTINES.reduce((sum, r) => sum + r.days.length, 0);
+    const totalDays      = window.ROUTINES.reduce((s, r) => s + r.days.length, 0);
     const totalExercises = window.ROUTINES.reduce(
-      (sum, r) => sum + r.days.reduce((s, d) => s + d.exercises.length, 0), 0
+      (s, r) => s + r.days.reduce((t, d) => t + d.exercises.length, 0), 0
     );
 
-    // Hero
     const hero = el('header', { class: 'hero', id: 'home' },
       el('div', { class: 'hero-badge' }, '🏋️ Training Programs'),
-      el('h1', { class: 'hero-title' }, 'My Gym Routines'),
-      el('p',  { class: 'hero-sub' },
+      el('h1',  { class: 'hero-title' }, 'My Gym Routines'),
+      el('p',   { class: 'hero-sub' },
         'Science-backed training splits to build strength, muscle, and endurance — pick the program that fits your schedule.'
       ),
       el('div', { class: 'hero-stats' },
@@ -48,7 +69,6 @@
       )
     );
 
-    // Cards grid
     const grid = el('div', { class: 'routines-grid' },
       ...window.ROUTINES.map(buildRoutineCard)
     );
@@ -69,12 +89,34 @@
   }
 
   function buildRoutineCard(routine) {
+    const completedCount = routine.days.filter((_, i) => isDayDone(routine.id, i)).length;
+    const total          = routine.days.length;
+    const allDone        = completedCount === total;
+
+    const progressBar = el('div', { class: 'card-progress' },
+      el('div', { class: 'card-progress-fill', style: `width:${(completedCount/total)*100}%` })
+    );
+    const progressLabel = el('div', { class: 'card-progress-label' },
+      allDone ? '✓ All days complete!' : `${completedCount} / ${total} days done`
+    );
+
+    // Per-card reset button — only shown when at least one day is done
+    const cardReset = buildCardResetBtn(routine.id, routine.days.length);
+
+    const cardFooter = el('div', { class: 'card-footer' },
+      el('button', { class: 'btn-expand', tabindex: '-1' },
+        'View Program ',
+        el('span', { html: arrowRight() })
+      ),
+      cardReset
+    );
+
     const card = el('article', {
-        class:     'routine-card',
-        'data-accent': routine.accent,
-        role:      'button',
-        tabindex:  '0',
-        'aria-label': `View ${routine.title}`,
+        class:         'routine-card' + (allDone ? ' all-done' : ''),
+        'data-accent':  routine.accent,
+        role:          'button',
+        tabindex:      '0',
+        'aria-label':  `View ${routine.title}`,
       },
       el('div', { class: 'card-icon' }, routine.icon),
       el('h2',  {}, routine.title),
@@ -85,10 +127,9 @@
       el('div', { class: 'day-pills' },
         ...routine.dayPills.map(p => el('span', { class: 'pill' }, p))
       ),
-      el('button', { class: 'btn-expand', tabindex: '-1' },
-        'View Program ',
-        el('span', { html: arrowRight() })
-      )
+      progressBar,
+      progressLabel,
+      cardFooter
     );
 
     card.addEventListener('click',   () => openRoutine(routine.id));
@@ -99,19 +140,52 @@
     return card;
   }
 
+  function buildCardResetBtn(routineId, totalDays) {
+    const anyDone = Array.from({ length: totalDays }, (_, i) => isDayDone(routineId, i)).some(Boolean);
+    if (!anyDone) return null;
+
+    const btn = el('button', { class: 'btn-reset-card', tabindex: '-1', 'aria-label': 'Reset this program' },
+      el('span', { html: trashSVG() }),
+      'Reset'
+    );
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation(); // Don't open the routine
+      resetRoutine(routineId, totalDays);
+    });
+
+    return btn;
+  }
+
   // ─── Build Detail View ────────────────────────────────────────
 
   function buildDetailView(routine) {
+    const anyDone = routine.days.some((_, i) => isDayDone(routine.id, i));
+
+    const detailReset = anyDone
+      ? el('button', { class: 'btn-reset-detail', id: `reset-detail-${routine.id}` },
+          el('span', { html: trashSVG() }),
+          'Reset'
+        )
+      : null;
+
     const header = el('div', { class: 'detail-header' },
       el('button', { class: 'btn-back', onclick: closeRoutine },
         el('span', { html: arrowLeft() }),
         'All Programs'
       ),
-      el('h2', { class: 'detail-title' }, `${routine.icon} ${routine.title}`)
+      el('h2', { class: 'detail-title' }, `${routine.icon} ${routine.title}`),
+      detailReset
     );
 
+    if (detailReset) {
+      detailReset.addEventListener('click', () => {
+        resetRoutine(routine.id, routine.days.length, /* inDetail */ true);
+      });
+    }
+
     const grid = el('div', { class: 'days-grid' },
-      ...routine.days.map(buildDayCard)
+      ...routine.days.map((day, i) => buildDayCard(day, routine.id, i))
     );
 
     return el('section', { id: 'detail-view', 'aria-label': `${routine.title} Detail` },
@@ -121,40 +195,104 @@
     );
   }
 
-  function buildDayCard(day) {
+  function buildDayCard(day, routineId, dayIndex) {
+    const done        = isDayDone(routineId, dayIndex);
+    const checkboxId  = `chk-${routineId}-${dayIndex}`;
+
+    // Custom checkbox
+    const checkbox = document.createElement('input');
+    checkbox.type      = 'checkbox';
+    checkbox.className = 'day-checkbox';
+    checkbox.id        = checkboxId;
+    checkbox.checked   = done;
+
+    const checkMark  = el('span', { class: 'day-check-mark',  html: checkSVG() });
+    const checkLabel = el('label', { class: 'day-check-label', for: checkboxId },
+      checkbox,
+      checkMark,
+      el('span', { class: 'day-check-text' }, done ? 'Done!' : 'Done?')
+    );
+
     const muscleTags = el('div', { class: 'muscle-tags' },
       ...day.muscles.map(m => el('span', { class: `muscle-tag ${m.type}` }, m.name))
     );
 
-    const exerciseItems = day.exercises.map(ex =>
-      el('li', { class: 'exercise-item' },
-        el('div', { class: 'ex-dot', style: `--dot-color: ${ex.color}` }),
-        el('div', { class: 'ex-info' },
-          el('span', { class: 'ex-name' }, ex.name),
-          el('span', { class: 'ex-sets' }, ex.sets)
-        )
-      )
-    );
+    const exerciseItems = day.exercises.map(ex => buildExerciseItem(ex));
 
-    return el('div', { class: 'day-card' },
+    const card = el('div', { class: 'day-card' + (done ? ' completed' : '') },
       el('div', { class: 'day-header' },
-        el('div', { class: 'day-num' },  day.dayNum),
-        el('div', { class: 'day-name' }, day.name),
-        muscleTags
+        el('div', { class: 'day-header-main' },
+          el('div', { class: 'day-num' },  day.dayNum),
+          el('div', { class: 'day-name' }, day.name),
+          muscleTags
+        ),
+        checkLabel
       ),
       el('ul', { class: 'exercises-list' }, ...exerciseItems)
     );
+
+    // Checkbox change handler
+    checkbox.addEventListener('change', () => {
+      const isNowDone = checkbox.checked;
+      saveCompletion(routineId, dayIndex, isNowDone);
+      card.classList.toggle('completed', isNowDone);
+      checkLabel.querySelector('.day-check-text').textContent = isNowDone ? 'Done!' : 'Done?';
+      // Refresh the home card progress bar when navigating back
+    });
+
+    // Prevent label click from bubbling to card (would trigger navigation)
+    checkLabel.addEventListener('click', e => e.stopPropagation());
+
+    return card;
   }
 
-  // ─── Footer ───────────────────────────────────────────────────
+  function buildExerciseItem(ex) {
+    const nameRow = el('span', { class: 'ex-name-row' },
+      el('span', { class: 'ex-name' }, ex.name),
+      ex.target ? el('span', { class: 'ex-target' }, ex.target) : null
+    );
+
+    return el('li', { class: 'exercise-item' },
+      el('div', { class: 'ex-dot', style: `--dot-color: ${ex.color}` }),
+      el('div', { class: 'ex-info' },
+        nameRow,
+        el('span', { class: 'ex-sets' }, ex.sets),
+        ex.desc ? el('span', { class: 'ex-desc' }, ex.desc) : null
+      )
+    );
+  }
+
+  // ─── Reset Helper ─────────────────────────────────────────────
+
+  function resetRoutine(routineId, totalDays, inDetail = false) {
+    if (!confirm(`Reset all checked days for this program?`)) return;
+
+    const data = loadCompletions();
+    for (let i = 0; i < totalDays; i++) delete data[`${routineId}__${i}`];
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+
+    if (inDetail) {
+      // Rebuild the detail view so checkboxes uncheck
+      const routine = window.ROUTINES.find(r => r.id === routineId);
+      if (detailView) app.removeChild(detailView);
+      detailView = buildDetailView(routine);
+      detailView.classList.add('active');
+      app.appendChild(detailView);
+    } else {
+      // Rebuild home so card progress bars refresh
+      if (homeView) app.removeChild(homeView);
+      homeView = buildHomeView();
+      app.appendChild(homeView);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
 
   function buildFooter() {
-    const footer = el('footer', {},
+    return el('footer', {},
       el('p', {
         html: 'Built with ❤️ for the gym. Stay consistent, stay strong. &nbsp;·&nbsp; Hosted on <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>'
       })
     );
-    return footer;
   }
 
   // ─── Navigation ───────────────────────────────────────────────
@@ -166,41 +304,37 @@
     const routine = window.ROUTINES.find(r => r.id === id);
     if (!routine) return;
 
-    // Remove previous detail view if any
-    if (detailView) { app.removeChild(detailView); }
+    if (detailView) app.removeChild(detailView);
+    if (homeView)   homeView.style.display = 'none';
 
-    // Hide home
-    if (homeView) homeView.style.display = 'none';
-
-    // Build & inject detail
     detailView = buildDetailView(routine);
     detailView.classList.add('active');
     app.appendChild(detailView);
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
-
-    // Update browser history for back-button support
     history.pushState({ routineId: id }, '', `#${id}`);
   }
 
   function closeRoutine() {
-    if (detailView) {
-      app.removeChild(detailView);
-      detailView = null;
-    }
-    if (homeView) homeView.style.display = '';
+    if (detailView) { app.removeChild(detailView); detailView = null; }
+
+    // Rebuild home to reflect any completion changes
+    if (homeView) app.removeChild(homeView);
+    homeView = buildHomeView();
+    app.appendChild(homeView);
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
     history.pushState({}, '', window.location.pathname);
   }
 
-  // Handle browser back button
   window.addEventListener('popstate', (e) => {
     if (e.state && e.state.routineId) {
       openRoutine(e.state.routineId);
     } else {
-      // Rebuild home if navigating back to root
       if (detailView) { app.removeChild(detailView); detailView = null; }
-      if (homeView)   homeView.style.display = '';
+      if (homeView)   app.removeChild(homeView);
+      homeView = buildHomeView();
+      app.appendChild(homeView);
     }
   });
 
@@ -214,13 +348,21 @@
     return `<svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>`;
   }
 
+  function checkSVG() {
+    return `<svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>`;
+  }
+
+  function trashSVG() {
+    return `<svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>`;
+  }
+
+
   // ─── Init ─────────────────────────────────────────────────────
 
   function init() {
     homeView = buildHomeView();
     app.appendChild(homeView);
 
-    // Support direct deep-link via URL hash (e.g. index.html#ppl)
     const hash = window.location.hash.slice(1);
     if (hash && window.ROUTINES.find(r => r.id === hash)) {
       openRoutine(hash);

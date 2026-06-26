@@ -25,6 +25,16 @@ window.ROUTINES = [
           { name: 'Shoulders', type: 'primary'  },
           { name: 'Triceps',   type: 'tertiary' },
         ],
+        warmups: [
+          { name: '5-10 min Light Cardio', duration: '5-10 mins', color: '#f59e0b', target: 'Heart Rate', desc: 'Treadmill walking or stationary bike to increase blood flow and body temperature.' },
+          { name: 'Arm Circles', duration: '15-20 reps/dir', color: '#f59e0b', target: 'Shoulders', desc: 'Forward and backward small-to-large circles to warm up the shoulder capsule.' },
+          { name: 'Band Pull-Aparts', duration: '15-20 reps', color: '#f59e0b', target: 'Upper Back & Rear Delts', desc: 'Activate the scapular retractors and rear delts for healthy pressing/pulling.' },
+          { name: 'Push-Ups (or Kneeling)', duration: '10-15 reps', color: '#f59e0b', target: 'Chest & Shoulders', desc: 'Light push-ups to prime the central nervous system for pressing.' },
+        ],
+        cooldowns: [
+          { name: 'Doorway Pec Stretch', duration: '30-45 sec', color: '#3b82f6', target: 'Chest', desc: 'Place forearms on a doorway and gently lean forward to stretch the chest.' },
+          { name: 'Cross-Body Shoulder Stretch', duration: '30 sec/arm', color: '#3b82f6', target: 'Shoulders', desc: 'Pull one arm across your chest to stretch the posterior shoulder.' },
+        ],
         exercises: [
           { name: 'Incline Dumbbell Press',     sets: '3 sets × 8–10 reps',  color: '#06b6d4', target: 'Upper Chest',    desc: 'Set bench to 30°. Starting with incline prioritises the clavicular head of the pec for a full upper chest.' },
           { name: 'Flat Barbell Bench Press',   sets: '3 sets × 8–10 reps',  color: '#06b6d4', target: 'Mid Chest',      desc: 'Lower bar to mid-chest with a 2-second negative, then press explosively to lockout. The core horizontal push movement.' },
@@ -43,6 +53,18 @@ window.ROUTINES = [
           { name: 'Rear Delts', type: 'secondary' },
           { name: 'Biceps',     type: 'tertiary'  },
         ],
+        warmups: [
+          { name: '5-10 min Light Cardio', duration: '5-10 mins', color: '#f59e0b', target: 'Heart Rate', desc: 'Treadmill walking or stationary bike to increase blood flow and body temperature.' },
+          { name: 'Arm Circles', duration: '15-20 reps/dir', color: '#f59e0b', target: 'Shoulders', desc: 'Forward and backward small-to-large circles to warm up the shoulder capsule.' },
+          { name: 'Band Pull-Aparts', duration: '15-20 reps', color: '#f59e0b', target: 'Upper Back & Rear Delts', desc: 'Activate the scapular retractors and rear delts for healthy pressing/pulling.' },
+          { name: 'Push-Ups (or Kneeling)', duration: '10-15 reps', color: '#f59e0b', target: 'Chest & Shoulders', desc: 'Light push-ups to prime the central nervous system for pressing.' },
+        ],
+        cooldowns: [
+          { name: 'Doorway Pec Stretch', duration: '30-45 sec', color: '#3b82f6', target: 'Chest', desc: 'Place forearms on a doorway and gently lean forward to stretch the chest.' },
+          { name: 'Cross-Body Shoulder Stretch', duration: '30 sec/arm', color: '#3b82f6', target: 'Shoulders', desc: 'Pull one arm across your chest to stretch the posterior shoulder.' },
+          { name: "Child's Pose", duration: '45-60 sec', color: '#3b82f6', target: 'Lats & Lower Back', desc: 'Sit back on your heels with arms stretched forward on the floor to lengthen the lats.' },
+          { name: 'Dead Hang', duration: '30-45 sec', color: '#3b82f6', target: 'Lats & Spine', desc: 'Hang from a pull-up bar to decompress the spine and stretch the lats.' },
+        ],
         exercises: [
           { name: 'Lat Pulldowns / Pull-Ups',       sets: '3 sets × 8–10 reps',  color: '#06b6d4', target: 'Lats',      desc: 'Vertical pull for lat width. Go from a full dead-hang stretch to a strong contracted position at the bottom.' },
           { name: 'Barbell Row / Seated Cable Row', sets: '3 sets × 8–10 reps',  color: '#06b6d4', target: 'Mid Back',   desc: 'Horizontal pull for back thickness. Drive your elbows straight back past your torso and retract scapulae at the top.' },
@@ -58,6 +80,18 @@ window.ROUTINES = [
           { name: 'Quads',  type: 'primary'   },
           { name: 'Calves', type: 'secondary' },
           { name: 'Core',   type: 'tertiary'  },
+        ],
+        warmups: [
+          { name: '5-10 min Light Cardio', duration: '5-10 mins', color: '#f59e0b', target: 'Heart Rate', desc: 'Treadmill walking or stationary bike to increase blood flow and body temperature.' },
+          { name: 'Dynamic Leg Swings', duration: '10-15 reps/leg', color: '#f59e0b', target: 'Hips & Hamstrings', desc: 'Forward/backward and side-to-side swings to open up the hips.' },
+          { name: 'Bodyweight Squats', duration: '15-20 reps', color: '#f59e0b', target: 'Quads & Glutes', desc: 'Controlled reps to groove the squat pattern and lubricate knee/hip joints.' },
+          { name: 'Arm Circles', duration: '15-20 reps/dir', color: '#f59e0b', target: 'Shoulders', desc: 'Forward and backward small-to-large circles to warm up the shoulder capsule.' },
+        ],
+        cooldowns: [
+          { name: 'Lying Hamstring Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hamstrings', desc: 'Lie on back, lift one leg straight up, gently pull towards you.' },
+          { name: 'Kneeling Hip Flexor Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hip Flexors', desc: 'Kneel on one knee, push hips forward gently, keeping torso tall.' },
+          { name: 'Standing Quad Stretch', duration: '30 sec/leg', color: '#3b82f6', target: 'Quads', desc: 'Pull heel to glute while standing, keeping knees together.' },
+          { name: 'Doorway Pec Stretch', duration: '30-45 sec', color: '#3b82f6', target: 'Chest', desc: 'Place forearms on a doorway and gently lean forward to stretch the chest.' },
         ],
         exercises: [
           { name: 'Hack Squats',             sets: '3 sets × 8–10 reps',  color: '#06b6d4', target: 'Quads',          desc: 'Machine removes lower-back stabilisation, letting you safely push the quads to near failure. Go deep for full range.' },
@@ -77,6 +111,18 @@ window.ROUTINES = [
           { name: 'Shoulders', type: 'secondary' },
           { name: 'Arms',      type: 'tertiary'  },
         ],
+        warmups: [
+          { name: '5-10 min Light Cardio', duration: '5-10 mins', color: '#f59e0b', target: 'Heart Rate', desc: 'Treadmill walking or stationary bike to increase blood flow and body temperature.' },
+          { name: 'Dynamic Leg Swings', duration: '10-15 reps/leg', color: '#f59e0b', target: 'Hips & Hamstrings', desc: 'Forward/backward and side-to-side swings to open up the hips.' },
+          { name: 'Bodyweight Squats', duration: '15-20 reps', color: '#f59e0b', target: 'Quads & Glutes', desc: 'Controlled reps to groove the squat pattern and lubricate knee/hip joints.' },
+          { name: 'Arm Circles', duration: '15-20 reps/dir', color: '#f59e0b', target: 'Shoulders', desc: 'Forward and backward small-to-large circles to warm up the shoulder capsule.' },
+        ],
+        cooldowns: [
+          { name: 'Lying Hamstring Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hamstrings', desc: 'Lie on back, lift one leg straight up, gently pull towards you.' },
+          { name: 'Kneeling Hip Flexor Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hip Flexors', desc: 'Kneel on one knee, push hips forward gently, keeping torso tall.' },
+          { name: 'Standing Quad Stretch', duration: '30 sec/leg', color: '#3b82f6', target: 'Quads', desc: 'Pull heel to glute while standing, keeping knees together.' },
+          { name: 'Doorway Pec Stretch', duration: '30-45 sec', color: '#3b82f6', target: 'Chest', desc: 'Place forearms on a doorway and gently lean forward to stretch the chest.' },
+        ],
         exercises: [
           { name: 'Chest Press Machine',                   sets: '3 sets × 10–12 reps', color: '#06b6d4', target: 'Chest',          desc: 'Machine pressing allows precise control and is easier on the shoulders than free weights on a high-frequency schedule.' },
           { name: 'T-Bar Row / Single-Arm DB Row',         sets: '3 sets × 8–10 reps',  color: '#06b6d4', target: 'Mid Back',       desc: 'Allows heavy loading for back thickness. Use a long range of motion and think of the arm as a hook, not a crane.' },
@@ -94,6 +140,18 @@ window.ROUTINES = [
           { name: 'Glutes',     type: 'primary'   },
           { name: 'Calves',     type: 'secondary' },
           { name: 'Core',       type: 'tertiary'  },
+        ],
+        warmups: [
+          { name: '5-10 min Light Cardio', duration: '5-10 mins', color: '#f59e0b', target: 'Heart Rate', desc: 'Treadmill walking or stationary bike to increase blood flow and body temperature.' },
+          { name: 'Dynamic Leg Swings', duration: '10-15 reps/leg', color: '#f59e0b', target: 'Hips & Hamstrings', desc: 'Forward/backward and side-to-side swings to open up the hips.' },
+          { name: 'Bodyweight Squats', duration: '15-20 reps', color: '#f59e0b', target: 'Quads & Glutes', desc: 'Controlled reps to groove the squat pattern and lubricate knee/hip joints.' },
+          { name: 'Arm Circles', duration: '15-20 reps/dir', color: '#f59e0b', target: 'Shoulders', desc: 'Forward and backward small-to-large circles to warm up the shoulder capsule.' },
+        ],
+        cooldowns: [
+          { name: 'Lying Hamstring Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hamstrings', desc: 'Lie on back, lift one leg straight up, gently pull towards you.' },
+          { name: 'Kneeling Hip Flexor Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hip Flexors', desc: 'Kneel on one knee, push hips forward gently, keeping torso tall.' },
+          { name: 'Standing Quad Stretch', duration: '30 sec/leg', color: '#3b82f6', target: 'Quads', desc: 'Pull heel to glute while standing, keeping knees together.' },
+          { name: 'Doorway Pec Stretch', duration: '30-45 sec', color: '#3b82f6', target: 'Chest', desc: 'Place forearms on a doorway and gently lean forward to stretch the chest.' },
         ],
         exercises: [
           { name: 'Romanian Deadlifts (RDLs)', sets: '3 sets × 8–10 reps',  color: '#06b6d4', target: 'Hamstrings',    desc: 'The premier hamstring mass-builder. Maintain a neutral spine and feel a deep stretch at the bottom before driving up.' },
@@ -126,6 +184,18 @@ window.ROUTINES = [
           { name: 'Triceps',   type: 'tertiary'  },
           { name: 'Biceps',    type: 'tertiary'  },
         ],
+        warmups: [
+          { name: '5-10 min Light Cardio', duration: '5-10 mins', color: '#f59e0b', target: 'Heart Rate', desc: 'Treadmill walking or stationary bike to increase blood flow and body temperature.' },
+          { name: 'Dynamic Leg Swings', duration: '10-15 reps/leg', color: '#f59e0b', target: 'Hips & Hamstrings', desc: 'Forward/backward and side-to-side swings to open up the hips.' },
+          { name: 'Bodyweight Squats', duration: '15-20 reps', color: '#f59e0b', target: 'Quads & Glutes', desc: 'Controlled reps to groove the squat pattern and lubricate knee/hip joints.' },
+          { name: 'Arm Circles', duration: '15-20 reps/dir', color: '#f59e0b', target: 'Shoulders', desc: 'Forward and backward small-to-large circles to warm up the shoulder capsule.' },
+        ],
+        cooldowns: [
+          { name: 'Lying Hamstring Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hamstrings', desc: 'Lie on back, lift one leg straight up, gently pull towards you.' },
+          { name: 'Kneeling Hip Flexor Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hip Flexors', desc: 'Kneel on one knee, push hips forward gently, keeping torso tall.' },
+          { name: 'Standing Quad Stretch', duration: '30 sec/leg', color: '#3b82f6', target: 'Quads', desc: 'Pull heel to glute while standing, keeping knees together.' },
+          { name: 'Doorway Pec Stretch', duration: '30-45 sec', color: '#3b82f6', target: 'Chest', desc: 'Place forearms on a doorway and gently lean forward to stretch the chest.' },
+        ],
         exercises: [
           { name: 'Barbell Bench Press',     sets: '4 sets × 5 reps',  color: '#6366f1', target: 'Chest',     desc: 'Grip slightly wider than shoulder-width. Lower the bar under control to mid-chest, then press powerfully to lockout.' },
           { name: 'Barbell Bent-Over Row',   sets: '4 sets × 5 reps',  color: '#6366f1', target: 'Back',      desc: 'Hinge to ~45° with a flat back and row the bar to your lower chest. The primary horizontal pull for back thickness.' },
@@ -143,6 +213,18 @@ window.ROUTINES = [
           { name: 'Hamstrings', type: 'primary'   },
           { name: 'Glutes',     type: 'secondary' },
           { name: 'Calves',     type: 'tertiary'  },
+        ],
+        warmups: [
+          { name: '5-10 min Light Cardio', duration: '5-10 mins', color: '#f59e0b', target: 'Heart Rate', desc: 'Treadmill walking or stationary bike to increase blood flow and body temperature.' },
+          { name: 'Dynamic Leg Swings', duration: '10-15 reps/leg', color: '#f59e0b', target: 'Hips & Hamstrings', desc: 'Forward/backward and side-to-side swings to open up the hips.' },
+          { name: 'Bodyweight Squats', duration: '15-20 reps', color: '#f59e0b', target: 'Quads & Glutes', desc: 'Controlled reps to groove the squat pattern and lubricate knee/hip joints.' },
+          { name: 'Arm Circles', duration: '15-20 reps/dir', color: '#f59e0b', target: 'Shoulders', desc: 'Forward and backward small-to-large circles to warm up the shoulder capsule.' },
+        ],
+        cooldowns: [
+          { name: 'Lying Hamstring Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hamstrings', desc: 'Lie on back, lift one leg straight up, gently pull towards you.' },
+          { name: 'Kneeling Hip Flexor Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hip Flexors', desc: 'Kneel on one knee, push hips forward gently, keeping torso tall.' },
+          { name: 'Standing Quad Stretch', duration: '30 sec/leg', color: '#3b82f6', target: 'Quads', desc: 'Pull heel to glute while standing, keeping knees together.' },
+          { name: 'Doorway Pec Stretch', duration: '30-45 sec', color: '#3b82f6', target: 'Chest', desc: 'Place forearms on a doorway and gently lean forward to stretch the chest.' },
         ],
         exercises: [
           { name: 'Barbell Back Squat',  sets: '4 sets × 5 reps',  color: '#6366f1', target: 'Quads / Glutes', desc: 'Bar rests on the upper traps. Brace your core, push knees out, and squat below parallel before driving up.' },
@@ -162,6 +244,18 @@ window.ROUTINES = [
           { name: 'Shoulders', type: 'secondary' },
           { name: 'Arms',      type: 'tertiary'  },
         ],
+        warmups: [
+          { name: '5-10 min Light Cardio', duration: '5-10 mins', color: '#f59e0b', target: 'Heart Rate', desc: 'Treadmill walking or stationary bike to increase blood flow and body temperature.' },
+          { name: 'Dynamic Leg Swings', duration: '10-15 reps/leg', color: '#f59e0b', target: 'Hips & Hamstrings', desc: 'Forward/backward and side-to-side swings to open up the hips.' },
+          { name: 'Bodyweight Squats', duration: '15-20 reps', color: '#f59e0b', target: 'Quads & Glutes', desc: 'Controlled reps to groove the squat pattern and lubricate knee/hip joints.' },
+          { name: 'Arm Circles', duration: '15-20 reps/dir', color: '#f59e0b', target: 'Shoulders', desc: 'Forward and backward small-to-large circles to warm up the shoulder capsule.' },
+        ],
+        cooldowns: [
+          { name: 'Lying Hamstring Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hamstrings', desc: 'Lie on back, lift one leg straight up, gently pull towards you.' },
+          { name: 'Kneeling Hip Flexor Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hip Flexors', desc: 'Kneel on one knee, push hips forward gently, keeping torso tall.' },
+          { name: 'Standing Quad Stretch', duration: '30 sec/leg', color: '#3b82f6', target: 'Quads', desc: 'Pull heel to glute while standing, keeping knees together.' },
+          { name: 'Doorway Pec Stretch', duration: '30-45 sec', color: '#3b82f6', target: 'Chest', desc: 'Place forearms on a doorway and gently lean forward to stretch the chest.' },
+        ],
         exercises: [
           { name: 'Incline Dumbbell Press',   sets: '4 sets × 10 reps', color: '#6366f1', target: 'Upper Chest', desc: 'Set bench to 30°. The incline angle shifts emphasis to the clavicular (upper) head of the pectoralis major.' },
           { name: 'Cable Row (Neutral Grip)', sets: '4 sets × 10 reps', color: '#6366f1', target: 'Mid Back',    desc: 'Neutral grip activates rhomboids and mid-traps effectively. Retract your shoulder blades fully at the end of each rep.' },
@@ -179,6 +273,18 @@ window.ROUTINES = [
           { name: 'Glutes',     type: 'primary'   },
           { name: 'Hamstrings', type: 'secondary' },
           { name: 'Calves',     type: 'tertiary'  },
+        ],
+        warmups: [
+          { name: '5-10 min Light Cardio', duration: '5-10 mins', color: '#f59e0b', target: 'Heart Rate', desc: 'Treadmill walking or stationary bike to increase blood flow and body temperature.' },
+          { name: 'Dynamic Leg Swings', duration: '10-15 reps/leg', color: '#f59e0b', target: 'Hips & Hamstrings', desc: 'Forward/backward and side-to-side swings to open up the hips.' },
+          { name: 'Bodyweight Squats', duration: '15-20 reps', color: '#f59e0b', target: 'Quads & Glutes', desc: 'Controlled reps to groove the squat pattern and lubricate knee/hip joints.' },
+          { name: 'Arm Circles', duration: '15-20 reps/dir', color: '#f59e0b', target: 'Shoulders', desc: 'Forward and backward small-to-large circles to warm up the shoulder capsule.' },
+        ],
+        cooldowns: [
+          { name: 'Lying Hamstring Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hamstrings', desc: 'Lie on back, lift one leg straight up, gently pull towards you.' },
+          { name: 'Kneeling Hip Flexor Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hip Flexors', desc: 'Kneel on one knee, push hips forward gently, keeping torso tall.' },
+          { name: 'Standing Quad Stretch', duration: '30 sec/leg', color: '#3b82f6', target: 'Quads', desc: 'Pull heel to glute while standing, keeping knees together.' },
+          { name: 'Doorway Pec Stretch', duration: '30-45 sec', color: '#3b82f6', target: 'Chest', desc: 'Place forearms on a doorway and gently lean forward to stretch the chest.' },
         ],
         exercises: [
           { name: 'Front Squat / Hack Squat', sets: '4 sets × 8 reps',  color: '#6366f1', target: 'Quads',          desc: 'Front loading shifts the centre of mass forward, dramatically increasing quad activation over a standard back squat.' },
@@ -210,6 +316,18 @@ window.ROUTINES = [
           { name: 'Shoulders', type: 'secondary' },
           { name: 'Triceps',   type: 'tertiary'  },
         ],
+        warmups: [
+          { name: '5-10 min Light Cardio', duration: '5-10 mins', color: '#f59e0b', target: 'Heart Rate', desc: 'Treadmill walking or stationary bike to increase blood flow and body temperature.' },
+          { name: 'Dynamic Leg Swings', duration: '10-15 reps/leg', color: '#f59e0b', target: 'Hips & Hamstrings', desc: 'Forward/backward and side-to-side swings to open up the hips.' },
+          { name: 'Bodyweight Squats', duration: '15-20 reps', color: '#f59e0b', target: 'Quads & Glutes', desc: 'Controlled reps to groove the squat pattern and lubricate knee/hip joints.' },
+          { name: 'Arm Circles', duration: '15-20 reps/dir', color: '#f59e0b', target: 'Shoulders', desc: 'Forward and backward small-to-large circles to warm up the shoulder capsule.' },
+        ],
+        cooldowns: [
+          { name: 'Lying Hamstring Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hamstrings', desc: 'Lie on back, lift one leg straight up, gently pull towards you.' },
+          { name: 'Kneeling Hip Flexor Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hip Flexors', desc: 'Kneel on one knee, push hips forward gently, keeping torso tall.' },
+          { name: 'Standing Quad Stretch', duration: '30 sec/leg', color: '#3b82f6', target: 'Quads', desc: 'Pull heel to glute while standing, keeping knees together.' },
+          { name: 'Doorway Pec Stretch', duration: '30-45 sec', color: '#3b82f6', target: 'Chest', desc: 'Place forearms on a doorway and gently lean forward to stretch the chest.' },
+        ],
         exercises: [
           { name: 'Flat Barbell Bench Press',       sets: '4 sets × 5 reps',  color: '#ec4899', target: 'Chest',          desc: 'The primary chest strength builder. Lower with control, touch mid-chest, and press explosively to lockout.' },
           { name: 'Overhead Press',                 sets: '3 sets × 8 reps',  color: '#ec4899', target: 'Shoulders',      desc: 'Standing barbell press from clavicle to full arm extension. Engages deltoids, triceps, and upper traps.' },
@@ -227,6 +345,18 @@ window.ROUTINES = [
           { name: 'Traps',      type: 'primary'   },
           { name: 'Rear Delts', type: 'secondary' },
           { name: 'Biceps',     type: 'tertiary'  },
+        ],
+        warmups: [
+          { name: '5-10 min Light Cardio', duration: '5-10 mins', color: '#f59e0b', target: 'Heart Rate', desc: 'Treadmill walking or stationary bike to increase blood flow and body temperature.' },
+          { name: 'Arm Circles', duration: '15-20 reps/dir', color: '#f59e0b', target: 'Shoulders', desc: 'Forward and backward small-to-large circles to warm up the shoulder capsule.' },
+          { name: 'Band Pull-Aparts', duration: '15-20 reps', color: '#f59e0b', target: 'Upper Back & Rear Delts', desc: 'Activate the scapular retractors and rear delts for healthy pressing/pulling.' },
+          { name: 'Push-Ups (or Kneeling)', duration: '10-15 reps', color: '#f59e0b', target: 'Chest & Shoulders', desc: 'Light push-ups to prime the central nervous system for pressing.' },
+        ],
+        cooldowns: [
+          { name: 'Doorway Pec Stretch', duration: '30-45 sec', color: '#3b82f6', target: 'Chest', desc: 'Place forearms on a doorway and gently lean forward to stretch the chest.' },
+          { name: 'Cross-Body Shoulder Stretch', duration: '30 sec/arm', color: '#3b82f6', target: 'Shoulders', desc: 'Pull one arm across your chest to stretch the posterior shoulder.' },
+          { name: "Child's Pose", duration: '45-60 sec', color: '#3b82f6', target: 'Lats & Lower Back', desc: 'Sit back on your heels with arms stretched forward on the floor to lengthen the lats.' },
+          { name: 'Dead Hang', duration: '30-45 sec', color: '#3b82f6', target: 'Lats & Spine', desc: 'Hang from a pull-up bar to decompress the spine and stretch the lats.' },
         ],
         exercises: [
           { name: 'Deadlift',            sets: '4 sets × 5 reps',   color: '#ec4899', target: 'Posterior Chain', desc: 'The most comprehensive back and hamstring builder. Maintain a neutral spine and drive through the floor.' },
@@ -246,6 +376,18 @@ window.ROUTINES = [
           { name: 'Glutes',     type: 'secondary' },
           { name: 'Calves',     type: 'tertiary'  },
         ],
+        warmups: [
+          { name: '5-10 min Light Cardio', duration: '5-10 mins', color: '#f59e0b', target: 'Heart Rate', desc: 'Treadmill walking or stationary bike to increase blood flow and body temperature.' },
+          { name: 'Dynamic Leg Swings', duration: '10-15 reps/leg', color: '#f59e0b', target: 'Hips & Hamstrings', desc: 'Forward/backward and side-to-side swings to open up the hips.' },
+          { name: 'Bodyweight Squats', duration: '15-20 reps', color: '#f59e0b', target: 'Quads & Glutes', desc: 'Controlled reps to groove the squat pattern and lubricate knee/hip joints.' },
+          { name: 'Arm Circles', duration: '15-20 reps/dir', color: '#f59e0b', target: 'Shoulders', desc: 'Forward and backward small-to-large circles to warm up the shoulder capsule.' },
+        ],
+        cooldowns: [
+          { name: 'Lying Hamstring Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hamstrings', desc: 'Lie on back, lift one leg straight up, gently pull towards you.' },
+          { name: 'Kneeling Hip Flexor Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hip Flexors', desc: 'Kneel on one knee, push hips forward gently, keeping torso tall.' },
+          { name: 'Standing Quad Stretch', duration: '30 sec/leg', color: '#3b82f6', target: 'Quads', desc: 'Pull heel to glute while standing, keeping knees together.' },
+          { name: 'Doorway Pec Stretch', duration: '30-45 sec', color: '#3b82f6', target: 'Chest', desc: 'Place forearms on a doorway and gently lean forward to stretch the chest.' },
+        ],
         exercises: [
           { name: 'Back Squat',          sets: '4 sets × 5 reps',  color: '#ec4899', target: 'Quads / Glutes', desc: 'Foundational lower body movement. Descend below parallel and drive through your heels with your chest up.' },
           { name: 'Leg Press',           sets: '3 sets × 10 reps', color: '#ec4899', target: 'Quads',          desc: 'Great for high quad volume without spinal loading. Low, narrow foot placement maximises quad activation.' },
@@ -262,6 +404,18 @@ window.ROUTINES = [
           { name: 'Shoulders', type: 'primary'  },
           { name: 'Chest',     type: 'primary'  },
           { name: 'Triceps',   type: 'tertiary' },
+        ],
+        warmups: [
+          { name: '5-10 min Light Cardio', duration: '5-10 mins', color: '#f59e0b', target: 'Heart Rate', desc: 'Treadmill walking or stationary bike to increase blood flow and body temperature.' },
+          { name: 'Dynamic Leg Swings', duration: '10-15 reps/leg', color: '#f59e0b', target: 'Hips & Hamstrings', desc: 'Forward/backward and side-to-side swings to open up the hips.' },
+          { name: 'Bodyweight Squats', duration: '15-20 reps', color: '#f59e0b', target: 'Quads & Glutes', desc: 'Controlled reps to groove the squat pattern and lubricate knee/hip joints.' },
+          { name: 'Arm Circles', duration: '15-20 reps/dir', color: '#f59e0b', target: 'Shoulders', desc: 'Forward and backward small-to-large circles to warm up the shoulder capsule.' },
+        ],
+        cooldowns: [
+          { name: 'Lying Hamstring Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hamstrings', desc: 'Lie on back, lift one leg straight up, gently pull towards you.' },
+          { name: 'Kneeling Hip Flexor Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hip Flexors', desc: 'Kneel on one knee, push hips forward gently, keeping torso tall.' },
+          { name: 'Standing Quad Stretch', duration: '30 sec/leg', color: '#3b82f6', target: 'Quads', desc: 'Pull heel to glute while standing, keeping knees together.' },
+          { name: 'Doorway Pec Stretch', duration: '30-45 sec', color: '#3b82f6', target: 'Chest', desc: 'Place forearms on a doorway and gently lean forward to stretch the chest.' },
         ],
         exercises: [
           { name: 'DB Shoulder Press',             sets: '4 sets × 10 reps', color: '#ec4899', target: 'Shoulders',      desc: 'Seated dumbbell pressing allows a greater range of motion and a more natural arc than the barbell version.' },
@@ -281,6 +435,18 @@ window.ROUTINES = [
           { name: 'Biceps',    type: 'tertiary'  },
           { name: 'Forearms',  type: 'tertiary'  },
         ],
+        warmups: [
+          { name: '5-10 min Light Cardio', duration: '5-10 mins', color: '#f59e0b', target: 'Heart Rate', desc: 'Treadmill walking or stationary bike to increase blood flow and body temperature.' },
+          { name: 'Arm Circles', duration: '15-20 reps/dir', color: '#f59e0b', target: 'Shoulders', desc: 'Forward and backward small-to-large circles to warm up the shoulder capsule.' },
+          { name: 'Band Pull-Aparts', duration: '15-20 reps', color: '#f59e0b', target: 'Upper Back & Rear Delts', desc: 'Activate the scapular retractors and rear delts for healthy pressing/pulling.' },
+          { name: 'Push-Ups (or Kneeling)', duration: '10-15 reps', color: '#f59e0b', target: 'Chest & Shoulders', desc: 'Light push-ups to prime the central nervous system for pressing.' },
+        ],
+        cooldowns: [
+          { name: 'Doorway Pec Stretch', duration: '30-45 sec', color: '#3b82f6', target: 'Chest', desc: 'Place forearms on a doorway and gently lean forward to stretch the chest.' },
+          { name: 'Cross-Body Shoulder Stretch', duration: '30 sec/arm', color: '#3b82f6', target: 'Shoulders', desc: 'Pull one arm across your chest to stretch the posterior shoulder.' },
+          { name: "Child's Pose", duration: '45-60 sec', color: '#3b82f6', target: 'Lats & Lower Back', desc: 'Sit back on your heels with arms stretched forward on the floor to lengthen the lats.' },
+          { name: 'Dead Hang', duration: '30-45 sec', color: '#3b82f6', target: 'Lats & Spine', desc: 'Hang from a pull-up bar to decompress the spine and stretch the lats.' },
+        ],
         exercises: [
           { name: 'Lat Pulldown (wide grip)', sets: '4 sets × 10 reps', color: '#ec4899', target: 'Lats',     desc: 'Wide grip emphasises the outer lats for a wider back appearance. Pull to your upper chest and hold briefly.' },
           { name: 'Chest-Supported Row',      sets: '4 sets × 10 reps', color: '#ec4899', target: 'Mid Back', desc: 'Chest pad eliminates lower back fatigue, letting you focus purely on driving the elbows back with max load.' },
@@ -298,6 +464,18 @@ window.ROUTINES = [
           { name: 'Glutes',     type: 'primary'   },
           { name: 'Quads',      type: 'secondary' },
           { name: 'Calves',     type: 'tertiary'  },
+        ],
+        warmups: [
+          { name: '5-10 min Light Cardio', duration: '5-10 mins', color: '#f59e0b', target: 'Heart Rate', desc: 'Treadmill walking or stationary bike to increase blood flow and body temperature.' },
+          { name: 'Dynamic Leg Swings', duration: '10-15 reps/leg', color: '#f59e0b', target: 'Hips & Hamstrings', desc: 'Forward/backward and side-to-side swings to open up the hips.' },
+          { name: 'Bodyweight Squats', duration: '15-20 reps', color: '#f59e0b', target: 'Quads & Glutes', desc: 'Controlled reps to groove the squat pattern and lubricate knee/hip joints.' },
+          { name: 'Arm Circles', duration: '15-20 reps/dir', color: '#f59e0b', target: 'Shoulders', desc: 'Forward and backward small-to-large circles to warm up the shoulder capsule.' },
+        ],
+        cooldowns: [
+          { name: 'Lying Hamstring Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hamstrings', desc: 'Lie on back, lift one leg straight up, gently pull towards you.' },
+          { name: 'Kneeling Hip Flexor Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hip Flexors', desc: 'Kneel on one knee, push hips forward gently, keeping torso tall.' },
+          { name: 'Standing Quad Stretch', duration: '30 sec/leg', color: '#3b82f6', target: 'Quads', desc: 'Pull heel to glute while standing, keeping knees together.' },
+          { name: 'Doorway Pec Stretch', duration: '30-45 sec', color: '#3b82f6', target: 'Chest', desc: 'Place forearms on a doorway and gently lean forward to stretch the chest.' },
         ],
         exercises: [
           { name: 'Romanian Deadlift',       sets: '4 sets × 6 reps',  color: '#ec4899', target: 'Hamstrings',    desc: 'The best hamstring builder. Maintain a slight knee bend and feel a deep stretch before driving the hips forward.' },
@@ -330,6 +508,18 @@ window.ROUTINES = [
           { name: 'Back',      type: 'secondary' },
           { name: 'Shoulders', type: 'tertiary'  },
         ],
+        warmups: [
+          { name: '5-10 min Light Cardio', duration: '5-10 mins', color: '#f59e0b', target: 'Heart Rate', desc: 'Treadmill walking or stationary bike to increase blood flow and body temperature.' },
+          { name: 'Dynamic Leg Swings', duration: '10-15 reps/leg', color: '#f59e0b', target: 'Hips & Hamstrings', desc: 'Forward/backward and side-to-side swings to open up the hips.' },
+          { name: 'Bodyweight Squats', duration: '15-20 reps', color: '#f59e0b', target: 'Quads & Glutes', desc: 'Controlled reps to groove the squat pattern and lubricate knee/hip joints.' },
+          { name: 'Arm Circles', duration: '15-20 reps/dir', color: '#f59e0b', target: 'Shoulders', desc: 'Forward and backward small-to-large circles to warm up the shoulder capsule.' },
+        ],
+        cooldowns: [
+          { name: 'Lying Hamstring Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hamstrings', desc: 'Lie on back, lift one leg straight up, gently pull towards you.' },
+          { name: 'Kneeling Hip Flexor Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hip Flexors', desc: 'Kneel on one knee, push hips forward gently, keeping torso tall.' },
+          { name: 'Standing Quad Stretch', duration: '30 sec/leg', color: '#3b82f6', target: 'Quads', desc: 'Pull heel to glute while standing, keeping knees together.' },
+          { name: 'Doorway Pec Stretch', duration: '30-45 sec', color: '#3b82f6', target: 'Chest', desc: 'Place forearms on a doorway and gently lean forward to stretch the chest.' },
+        ],
         exercises: [
           { name: 'Back Squat',     sets: '4 sets × 6 reps', color: '#10b981', target: 'Quads / Glutes', desc: 'The foundational strength movement. Brace hard, push knees out, and squat below parallel for full glute activation.' },
           { name: 'Bench Press',    sets: '4 sets × 6 reps', color: '#10b981', target: 'Chest',          desc: 'The primary horizontal push. Build strength here before adding accessory chest work to the programme.' },
@@ -347,6 +537,18 @@ window.ROUTINES = [
           { name: 'Glutes',     type: 'secondary' },
           { name: 'Biceps',     type: 'tertiary'  },
         ],
+        warmups: [
+          { name: '5-10 min Light Cardio', duration: '5-10 mins', color: '#f59e0b', target: 'Heart Rate', desc: 'Treadmill walking or stationary bike to increase blood flow and body temperature.' },
+          { name: 'Dynamic Leg Swings', duration: '10-15 reps/leg', color: '#f59e0b', target: 'Hips & Hamstrings', desc: 'Forward/backward and side-to-side swings to open up the hips.' },
+          { name: 'Bodyweight Squats', duration: '15-20 reps', color: '#f59e0b', target: 'Quads & Glutes', desc: 'Controlled reps to groove the squat pattern and lubricate knee/hip joints.' },
+          { name: 'Arm Circles', duration: '15-20 reps/dir', color: '#f59e0b', target: 'Shoulders', desc: 'Forward and backward small-to-large circles to warm up the shoulder capsule.' },
+        ],
+        cooldowns: [
+          { name: 'Lying Hamstring Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hamstrings', desc: 'Lie on back, lift one leg straight up, gently pull towards you.' },
+          { name: 'Kneeling Hip Flexor Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hip Flexors', desc: 'Kneel on one knee, push hips forward gently, keeping torso tall.' },
+          { name: 'Standing Quad Stretch', duration: '30 sec/leg', color: '#3b82f6', target: 'Quads', desc: 'Pull heel to glute while standing, keeping knees together.' },
+          { name: 'Doorway Pec Stretch', duration: '30-45 sec', color: '#3b82f6', target: 'Chest', desc: 'Place forearms on a doorway and gently lean forward to stretch the chest.' },
+        ],
         exercises: [
           { name: 'Conventional Deadlift', sets: '4 sets × 5 reps',   color: '#10b981', target: 'Posterior Chain', desc: 'Total body strength builder. Keep the bar close to your legs, brace your lats, and drive the hips forward.' },
           { name: 'Pull-Ups',              sets: '4 sets × max reps', color: '#10b981', target: 'Lats / Biceps',   desc: 'Bodyweight vertical pull. Use full range — dead hang to chin over bar. Add weight once sets of 10+ are easy.' },
@@ -363,6 +565,18 @@ window.ROUTINES = [
           { name: 'Full Body', type: 'primary'   },
           { name: 'Core',      type: 'secondary' },
           { name: 'Arms',      type: 'tertiary'  },
+        ],
+        warmups: [
+          { name: '5-10 min Light Cardio', duration: '5-10 mins', color: '#f59e0b', target: 'Heart Rate', desc: 'Treadmill walking or stationary bike to increase blood flow and body temperature.' },
+          { name: 'Dynamic Leg Swings', duration: '10-15 reps/leg', color: '#f59e0b', target: 'Hips & Hamstrings', desc: 'Forward/backward and side-to-side swings to open up the hips.' },
+          { name: 'Bodyweight Squats', duration: '15-20 reps', color: '#f59e0b', target: 'Quads & Glutes', desc: 'Controlled reps to groove the squat pattern and lubricate knee/hip joints.' },
+          { name: 'Arm Circles', duration: '15-20 reps/dir', color: '#f59e0b', target: 'Shoulders', desc: 'Forward and backward small-to-large circles to warm up the shoulder capsule.' },
+        ],
+        cooldowns: [
+          { name: 'Lying Hamstring Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hamstrings', desc: 'Lie on back, lift one leg straight up, gently pull towards you.' },
+          { name: 'Kneeling Hip Flexor Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hip Flexors', desc: 'Kneel on one knee, push hips forward gently, keeping torso tall.' },
+          { name: 'Standing Quad Stretch', duration: '30 sec/leg', color: '#3b82f6', target: 'Quads', desc: 'Pull heel to glute while standing, keeping knees together.' },
+          { name: 'Doorway Pec Stretch', duration: '30-45 sec', color: '#3b82f6', target: 'Chest', desc: 'Place forearms on a doorway and gently lean forward to stretch the chest.' },
         ],
         exercises: [
           { name: 'Front Squat / Goblet Squat',      sets: '3 sets × 10 reps', color: '#10b981', target: 'Quads',      desc: 'Front-loaded squats increase quad activation and improve thoracic posture compared to back squats.' },
@@ -394,6 +608,18 @@ window.ROUTINES = [
           { name: 'Mid Chest',   type: 'primary'  },
           { name: 'Triceps',     type: 'tertiary' },
         ],
+        warmups: [
+          { name: '5-10 min Light Cardio', duration: '5-10 mins', color: '#f59e0b', target: 'Heart Rate', desc: 'Treadmill walking or stationary bike to increase blood flow and body temperature.' },
+          { name: 'Dynamic Leg Swings', duration: '10-15 reps/leg', color: '#f59e0b', target: 'Hips & Hamstrings', desc: 'Forward/backward and side-to-side swings to open up the hips.' },
+          { name: 'Bodyweight Squats', duration: '15-20 reps', color: '#f59e0b', target: 'Quads & Glutes', desc: 'Controlled reps to groove the squat pattern and lubricate knee/hip joints.' },
+          { name: 'Arm Circles', duration: '15-20 reps/dir', color: '#f59e0b', target: 'Shoulders', desc: 'Forward and backward small-to-large circles to warm up the shoulder capsule.' },
+        ],
+        cooldowns: [
+          { name: 'Lying Hamstring Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hamstrings', desc: 'Lie on back, lift one leg straight up, gently pull towards you.' },
+          { name: 'Kneeling Hip Flexor Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hip Flexors', desc: 'Kneel on one knee, push hips forward gently, keeping torso tall.' },
+          { name: 'Standing Quad Stretch', duration: '30 sec/leg', color: '#3b82f6', target: 'Quads', desc: 'Pull heel to glute while standing, keeping knees together.' },
+          { name: 'Doorway Pec Stretch', duration: '30-45 sec', color: '#3b82f6', target: 'Chest', desc: 'Place forearms on a doorway and gently lean forward to stretch the chest.' },
+        ],
         exercises: [
           { name: 'Flat Barbell Bench Press', sets: '4 sets × 6–8 reps', color: '#f59e0b', target: 'Mid Chest',    desc: 'The primary chest mass builder. Develop strength here first before adding isolation work to the session.' },
           { name: 'Incline DB Press',         sets: '4 sets × 10 reps',  color: '#f59e0b', target: 'Upper Chest',  desc: 'Essential for a full-looking chest. The 30° incline angle is optimal for upper pec emphasis without shoulder strain.' },
@@ -410,6 +636,18 @@ window.ROUTINES = [
           { name: 'Traps',     type: 'primary'   },
           { name: 'Rhomboids', type: 'secondary' },
           { name: 'Biceps',    type: 'tertiary'  },
+        ],
+        warmups: [
+          { name: '5-10 min Light Cardio', duration: '5-10 mins', color: '#f59e0b', target: 'Heart Rate', desc: 'Treadmill walking or stationary bike to increase blood flow and body temperature.' },
+          { name: 'Arm Circles', duration: '15-20 reps/dir', color: '#f59e0b', target: 'Shoulders', desc: 'Forward and backward small-to-large circles to warm up the shoulder capsule.' },
+          { name: 'Band Pull-Aparts', duration: '15-20 reps', color: '#f59e0b', target: 'Upper Back & Rear Delts', desc: 'Activate the scapular retractors and rear delts for healthy pressing/pulling.' },
+          { name: 'Push-Ups (or Kneeling)', duration: '10-15 reps', color: '#f59e0b', target: 'Chest & Shoulders', desc: 'Light push-ups to prime the central nervous system for pressing.' },
+        ],
+        cooldowns: [
+          { name: 'Doorway Pec Stretch', duration: '30-45 sec', color: '#3b82f6', target: 'Chest', desc: 'Place forearms on a doorway and gently lean forward to stretch the chest.' },
+          { name: 'Cross-Body Shoulder Stretch', duration: '30 sec/arm', color: '#3b82f6', target: 'Shoulders', desc: 'Pull one arm across your chest to stretch the posterior shoulder.' },
+          { name: "Child's Pose", duration: '45-60 sec', color: '#3b82f6', target: 'Lats & Lower Back', desc: 'Sit back on your heels with arms stretched forward on the floor to lengthen the lats.' },
+          { name: 'Dead Hang', duration: '30-45 sec', color: '#3b82f6', target: 'Lats & Spine', desc: 'Hang from a pull-up bar to decompress the spine and stretch the lats.' },
         ],
         exercises: [
           { name: 'Deadlift',           sets: '4 sets × 5 reps',   color: '#f59e0b', target: 'Posterior Chain', desc: 'The most comprehensive back and hamstring builder. Engages the entire posterior chain from the floor to the traps.' },
@@ -429,6 +667,18 @@ window.ROUTINES = [
           { name: 'Rear Delts',  type: 'secondary' },
           { name: 'Traps',       type: 'tertiary'  },
         ],
+        warmups: [
+          { name: '5-10 min Light Cardio', duration: '5-10 mins', color: '#f59e0b', target: 'Heart Rate', desc: 'Treadmill walking or stationary bike to increase blood flow and body temperature.' },
+          { name: 'Arm Circles', duration: '15-20 reps/dir', color: '#f59e0b', target: 'Shoulders', desc: 'Forward and backward small-to-large circles to warm up the shoulder capsule.' },
+          { name: 'Band Pull-Aparts', duration: '15-20 reps', color: '#f59e0b', target: 'Upper Back & Rear Delts', desc: 'Activate the scapular retractors and rear delts for healthy pressing/pulling.' },
+          { name: 'Push-Ups (or Kneeling)', duration: '10-15 reps', color: '#f59e0b', target: 'Chest & Shoulders', desc: 'Light push-ups to prime the central nervous system for pressing.' },
+        ],
+        cooldowns: [
+          { name: 'Doorway Pec Stretch', duration: '30-45 sec', color: '#3b82f6', target: 'Chest', desc: 'Place forearms on a doorway and gently lean forward to stretch the chest.' },
+          { name: 'Cross-Body Shoulder Stretch', duration: '30 sec/arm', color: '#3b82f6', target: 'Shoulders', desc: 'Pull one arm across your chest to stretch the posterior shoulder.' },
+          { name: "Child's Pose", duration: '45-60 sec', color: '#3b82f6', target: 'Lats & Lower Back', desc: 'Sit back on your heels with arms stretched forward on the floor to lengthen the lats.' },
+          { name: 'Dead Hang', duration: '30-45 sec', color: '#3b82f6', target: 'Lats & Spine', desc: 'Hang from a pull-up bar to decompress the spine and stretch the lats.' },
+        ],
         exercises: [
           { name: 'Barbell Overhead Press',   sets: '4 sets × 6–8 reps', color: '#f59e0b', target: 'Anterior Delts',    desc: 'Barbell OHP allows the heaviest shoulder loading. Brace your core and avoid excessive lumbar extension.' },
           { name: 'DB Lateral Raise',         sets: '4 sets × 15 reps',  color: '#f59e0b', target: 'Lateral Delts',     desc: 'The key exercise for shoulder width. Lead with your elbows, not your wrists, and raise to ear height.' },
@@ -445,6 +695,18 @@ window.ROUTINES = [
           { name: 'Biceps',   type: 'primary'  },
           { name: 'Triceps',  type: 'primary'  },
           { name: 'Forearms', type: 'tertiary' },
+        ],
+        warmups: [
+          { name: '5-10 min Light Cardio', duration: '5-10 mins', color: '#f59e0b', target: 'Heart Rate', desc: 'Treadmill walking or stationary bike to increase blood flow and body temperature.' },
+          { name: 'Arm Circles', duration: '15-20 reps/dir', color: '#f59e0b', target: 'Shoulders', desc: 'Forward and backward small-to-large circles to warm up the shoulder capsule.' },
+          { name: 'Band Pull-Aparts', duration: '15-20 reps', color: '#f59e0b', target: 'Upper Back & Rear Delts', desc: 'Activate the scapular retractors and rear delts for healthy pressing/pulling.' },
+          { name: 'Push-Ups (or Kneeling)', duration: '10-15 reps', color: '#f59e0b', target: 'Chest & Shoulders', desc: 'Light push-ups to prime the central nervous system for pressing.' },
+        ],
+        cooldowns: [
+          { name: 'Doorway Pec Stretch', duration: '30-45 sec', color: '#3b82f6', target: 'Chest', desc: 'Place forearms on a doorway and gently lean forward to stretch the chest.' },
+          { name: 'Cross-Body Shoulder Stretch', duration: '30 sec/arm', color: '#3b82f6', target: 'Shoulders', desc: 'Pull one arm across your chest to stretch the posterior shoulder.' },
+          { name: 'Bicep Wall Stretch', duration: '30 sec/arm', color: '#3b82f6', target: 'Biceps', desc: 'Place palm against a wall with arm straight behind you, gently turn away.' },
+          { name: 'Overhead Tricep Stretch', duration: '30 sec/arm', color: '#3b82f6', target: 'Triceps', desc: 'Reach hand behind your neck, pull elbow back gently with the other hand.' },
         ],
         exercises: [
           { name: 'Barbell Curl',              sets: '4 sets × 8–10 reps', color: '#f59e0b', target: 'Biceps',          desc: 'The classic bicep mass builder. Use shoulder-width grip and full range — dead hang to full contraction.' },
@@ -464,6 +726,18 @@ window.ROUTINES = [
           { name: 'Hamstrings', type: 'primary'   },
           { name: 'Glutes',     type: 'secondary' },
           { name: 'Calves',     type: 'tertiary'  },
+        ],
+        warmups: [
+          { name: '5-10 min Light Cardio', duration: '5-10 mins', color: '#f59e0b', target: 'Heart Rate', desc: 'Treadmill walking or stationary bike to increase blood flow and body temperature.' },
+          { name: 'Dynamic Leg Swings', duration: '10-15 reps/leg', color: '#f59e0b', target: 'Hips & Hamstrings', desc: 'Forward/backward and side-to-side swings to open up the hips.' },
+          { name: 'Bodyweight Squats', duration: '15-20 reps', color: '#f59e0b', target: 'Quads & Glutes', desc: 'Controlled reps to groove the squat pattern and lubricate knee/hip joints.' },
+          { name: 'Wrist Circles & Flexion', duration: '30 sec', color: '#f59e0b', target: 'Wrists', desc: 'Rotate wrists and stretch them to prepare for heavy gripping.' },
+        ],
+        cooldowns: [
+          { name: 'Lying Hamstring Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hamstrings', desc: 'Lie on back, lift one leg straight up, gently pull towards you.' },
+          { name: 'Kneeling Hip Flexor Stretch', duration: '30-45 sec/leg', color: '#3b82f6', target: 'Hip Flexors', desc: 'Kneel on one knee, push hips forward gently, keeping torso tall.' },
+          { name: 'Standing Quad Stretch', duration: '30 sec/leg', color: '#3b82f6', target: 'Quads', desc: 'Pull heel to glute while standing, keeping knees together.' },
+          { name: 'Bicep Wall Stretch', duration: '30 sec/arm', color: '#3b82f6', target: 'Biceps', desc: 'Place palm against a wall with arm straight behind you, gently turn away.' },
         ],
         exercises: [
           { name: 'Barbell Squat',       sets: '4 sets × 6–8 reps', color: '#f59e0b', target: 'Quads / Glutes', desc: 'Full leg developer. Feet shoulder-width, squat below parallel, and drive through your whole foot on the way up.' },

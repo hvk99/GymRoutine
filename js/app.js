@@ -219,6 +219,22 @@
 
     const exerciseItems = day.exercises.map(ex => buildExerciseItem(ex));
 
+    let warmupsDiv = null;
+    if (day.warmups && day.warmups.length > 0) {
+      warmupsDiv = el('div', { class: 'activity-section warmups-section' },
+        el('h4', { class: 'activity-title' }, 'Warm-up'),
+        el('ul', { class: 'exercises-list' }, ...day.warmups.map(w => buildExerciseItem(w, '#f59e0b'))) // default warm-up color orange
+      );
+    }
+
+    let cooldownsDiv = null;
+    if (day.cooldowns && day.cooldowns.length > 0) {
+      cooldownsDiv = el('div', { class: 'activity-section cooldowns-section' },
+        el('h4', { class: 'activity-title' }, 'Post-Workout Stretches'),
+        el('ul', { class: 'exercises-list' }, ...day.cooldowns.map(c => buildExerciseItem(c, '#3b82f6'))) // default stretch color blue
+      );
+    }
+
     const card = el('div', { class: 'day-card' + (done ? ' completed' : '') },
       el('div', { class: 'day-header' },
         el('div', { class: 'day-header-main' },
@@ -228,7 +244,12 @@
         ),
         checkLabel
       ),
-      el('ul', { class: 'exercises-list' }, ...exerciseItems)
+      warmupsDiv,
+      el('div', { class: 'activity-section workout-section' },
+        (warmupsDiv || cooldownsDiv) ? el('h4', { class: 'activity-title' }, 'Workout') : null,
+        el('ul', { class: 'exercises-list' }, ...exerciseItems)
+      ),
+      cooldownsDiv
     );
 
     // Checkbox change handler
@@ -246,17 +267,17 @@
     return card;
   }
 
-  function buildExerciseItem(ex) {
+  function buildExerciseItem(ex, defaultColor = null) {
     const nameRow = el('span', { class: 'ex-name-row' },
       el('span', { class: 'ex-name' }, ex.name),
       ex.target ? el('span', { class: 'ex-target' }, ex.target) : null
     );
 
     return el('li', { class: 'exercise-item' },
-      el('div', { class: 'ex-dot', style: `--dot-color: ${ex.color}` }),
+      el('div', { class: 'ex-dot', style: `--dot-color: ${ex.color || defaultColor || '#94a3b8'}` }),
       el('div', { class: 'ex-info' },
         nameRow,
-        el('span', { class: 'ex-sets' }, ex.sets),
+        el('span', { class: 'ex-sets' }, ex.sets || ex.duration),
         ex.desc ? el('span', { class: 'ex-desc' }, ex.desc) : null
       )
     );

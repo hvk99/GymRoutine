@@ -498,6 +498,21 @@ h1.hero-title {
 .muscle-tag.secondary { background: rgba(236,72,153,0.15); border: 1px solid rgba(236,72,153,0.35); color: #f9a8d4; }
 .muscle-tag.tertiary  { background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.35); color: #6ee7b7; }
 
+.activity-section {
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.activity-section:first-of-type {
+  border-top: none;
+}
+.activity-title {
+  margin: 16px 20px 0 20px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
 .exercises-list {
   padding: 14px 20px 18px;
   list-style: none;
